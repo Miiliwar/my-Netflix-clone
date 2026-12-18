@@ -14,12 +14,13 @@ function Banner() {
     async function fetchBannerImage() {
       try {
         const request = await movieInstance.get(requests.fetchNetflixOriginals);
-        setBannerImage(
-          // Fixed the math so it doesn't pick a negative index
-          request.data.results[
-            Math.floor(Math.random() * (request.data.results.length - 1))
-          ],
-        );
+        const results = Array.isArray(request.data?.results)
+          ? request.data.results
+          : [];
+
+        if (results.length > 0) {
+          setBannerImage(results[Math.floor(Math.random() * results.length)]);
+        }
       } catch (error) {
         console.error("Error fetching banner:", error);
       }

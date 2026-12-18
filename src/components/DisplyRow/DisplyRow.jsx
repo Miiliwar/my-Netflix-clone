@@ -39,14 +39,14 @@ function DisplyRow() {
       ]);
 
       setMovies({
-        trending: trendingRes.data.results,
-        netflixOriginals: netflixRes.data.results,
-        topRated: topRatedRes.data.results,
-        action: actionRes.data.results,
-        comedy: comedyRes.data.results,
-        horror: horrorRes.data.results,
-        romance: romanceRes.data.results,
-        documentaries: docRes.data.results,
+        trending: Array.isArray(trendingRes.data?.results) ? trendingRes.data.results : [],
+        netflixOriginals: Array.isArray(netflixRes.data?.results) ? netflixRes.data.results : [],
+        topRated: Array.isArray(topRatedRes.data?.results) ? topRatedRes.data.results : [],
+        action: Array.isArray(actionRes.data?.results) ? actionRes.data.results : [],
+        comedy: Array.isArray(comedyRes.data?.results) ? comedyRes.data.results : [],
+        horror: Array.isArray(horrorRes.data?.results) ? horrorRes.data.results : [],
+        romance: Array.isArray(romanceRes.data?.results) ? romanceRes.data.results : [],
+        documentaries: Array.isArray(docRes.data?.results) ? docRes.data.results : [],
       });
     } catch (error) {
       console.error("Error fetching movies:", error);
